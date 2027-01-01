@@ -52,4 +52,23 @@ document.querySelectorAll(".buyer-form").forEach(f=>f.addEventListener("submit",
 const sourceForm=document.querySelector(".buyer-form"),popup=sourceForm.cloneNode(true);popup.querySelector("button").textContent="Submit private enquiry →";document.getElementById("popupFormMount").appendChild(popup);popup.addEventListener("submit",e=>submitBuyer(popup,e));
 const overlay=document.getElementById("rfqOverlay");function closePopup(){overlay.classList.remove("open")}document.getElementById("rfqClose").addEventListener("click",closePopup);overlay.addEventListener("click",e=>{if(e.target===overlay)closePopup()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closePopup()});
 if(!sessionStorage.getItem("salawf_rfq_seen"))setTimeout(()=>{overlay.classList.add("open");sessionStorage.setItem("salawf_rfq_seen","1")},9000);
-</script></body></html>
+</script>
+<!-- Public-page language selector. Translation is client-side; keep private admin data out of third-party translation services. -->
+<style>
+#salawf-language{position:fixed;right:14px;top:12px;z-index:99999;background:#fff;border:1px solid #d9e3dc;border-radius:8px;padding:7px 9px;box-shadow:0 3px 14px rgba(0,0,0,.09);font:13px Arial,sans-serif;color:#1C1C1C}
+#salawf-language .label{font-weight:700;margin-right:5px;color:#1B4332}
+#google_translate_element{display:inline-block}
+.goog-te-gadget{font:13px Arial,sans-serif!important;color:#1C1C1C!important}
+.goog-te-gadget .goog-te-combo{max-width:145px;margin:0!important;padding:4px;border:1px solid #d9e3dc;border-radius:5px;background:#fff;color:#1C1C1C}
+.goog-logo-link,.goog-te-gadget span{display:none!important}
+.goog-te-banner-frame.skiptranslate{display:none!important}
+body{top:0!important}
+@media(max-width:520px){#salawf-language{top:8px;right:8px;padding:5px 6px}#salawf-language .label{display:none}.goog-te-gadget .goog-te-combo{max-width:130px}}
+</style>
+<div id="salawf-language" aria-label="Website language"><span class="label">Language</span><div id="google_translate_element"></div></div>
+<script>
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,zh-CN,ar,es,fr,ur',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+
+</body></html>
