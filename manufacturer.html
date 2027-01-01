@@ -10,4 +10,23 @@
 <div class="field full"><button class="btn" type="submit">Submit manufacturer enquiry →</button><p class="intro" style="font-size:12px">Your company details are stored in SAL AWF's private business-enquiry system and are not publicly listed.</p><div class="result" role="status"></div></div>
 </div></form><p><a href="index.html">← Return to SAL AWF homepage</a></p></div></section><script>
 const API="https://sal-awf-private-api.salawf-international.workers.dev";document.getElementById("manufacturerForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector("button"),r=f.querySelector(".result");b.disabled=true;b.textContent="Submitting…";const body=Object.fromEntries(new FormData(f).entries());try{const res=await fetch(API+"/api/leads/manufacturer",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||"Submission failed");f.reset();r.style.display="block";r.textContent="Thank you. Your manufacturer partnership enquiry has been received privately.";b.textContent="Submitted";}catch(err){r.style.display="block";r.textContent="Could not submit: "+err.message+". Please contact salawfinternational@gmail.com.";b.disabled=false;b.textContent="Try again";}});
-</script></body></html>
+</script>
+<!-- Public-page language selector. Translation is client-side; keep private admin data out of third-party translation services. -->
+<style>
+#salawf-language{position:fixed;right:14px;top:12px;z-index:99999;background:#fff;border:1px solid #d9e3dc;border-radius:8px;padding:7px 9px;box-shadow:0 3px 14px rgba(0,0,0,.09);font:13px Arial,sans-serif;color:#1C1C1C}
+#salawf-language .label{font-weight:700;margin-right:5px;color:#1B4332}
+#google_translate_element{display:inline-block}
+.goog-te-gadget{font:13px Arial,sans-serif!important;color:#1C1C1C!important}
+.goog-te-gadget .goog-te-combo{max-width:145px;margin:0!important;padding:4px;border:1px solid #d9e3dc;border-radius:5px;background:#fff;color:#1C1C1C}
+.goog-logo-link,.goog-te-gadget span{display:none!important}
+.goog-te-banner-frame.skiptranslate{display:none!important}
+body{top:0!important}
+@media(max-width:520px){#salawf-language{top:8px;right:8px;padding:5px 6px}#salawf-language .label{display:none}.goog-te-gadget .goog-te-combo{max-width:130px}}
+</style>
+<div id="salawf-language" aria-label="Website language"><span class="label">Language</span><div id="google_translate_element"></div></div>
+<script>
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,zh-CN,ar,es,fr,ur',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+
+</body></html>
