@@ -50,6 +50,21 @@ body{font-family:Inter,Arial,sans-serif;line-height:1.58}
 @media(max-width:700px){.funnel-wrap{grid-template-columns:1fr;gap:12px}.funnel-form{padding:13px;gap:8px}}
 @media(max-width:420px){.funnel-form{grid-template-columns:1fr}.funnel-form .full{grid-column:auto}}
 
+
+/* RFQ pop-up and floating contact control */
+.rfq-overlay{position:fixed;inset:0;background:rgba(12,24,17,.62);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.rfq-overlay.is-open{display:flex}
+.rfq-dialog{position:relative;background:#fff;width:min(760px,100%);max-height:90vh;overflow:auto;border-radius:8px;padding:24px;box-shadow:0 24px 80px rgba(0,0,0,.25)}
+.rfq-dialog h2{margin:4px 38px 8px 0}
+.rfq-close{position:absolute;right:14px;top:12px;border:0;background:#eef3ef;color:#1C1C1C;width:36px;height:36px;border-radius:50%;font-size:24px;cursor:pointer}
+.rfq-dialog .funnel-form{margin-top:14px;box-shadow:none;padding:0;border:0}
+.floating-contact{position:fixed;right:20px;bottom:20px;z-index:900;width:60px;height:60px;border-radius:50%;background:#1B4332;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.25);border:2px solid #fff;transition:transform .2s,background .2s}
+.floating-contact:hover{transform:translateY(-3px);background:#123324}
+.floating-contact svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.floating-contact-label{position:absolute;right:70px;background:#1C1C1C;color:#fff;padding:7px 10px;border-radius:4px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.floating-contact:hover .floating-contact-label,.floating-contact:focus-visible .floating-contact-label{opacity:1}
+@media(max-width:600px){.rfq-overlay{padding:8px;align-items:flex-end}.rfq-dialog{max-height:94vh;padding:19px 14px;border-radius:10px 10px 4px 4px}.rfq-dialog .funnel-form{grid-template-columns:1fr}.rfq-dialog .funnel-form .full{grid-column:auto}.floating-contact{width:56px;height:56px;right:14px;bottom:14px}}
+
 </style>
 </head>
 <body>
@@ -89,8 +104,37 @@ body{font-family:Inter,Arial,sans-serif;line-height:1.58}
 <section class="section soft faq"><div class="wrap"><div class="eyebrow">Frequently asked questions</div><h2>Before starting a project.</h2><details><summary>Does SAL AWF manufacture or stock products?</summary><p>No. SAL AWF provides sourcing and trade coordination services and does not present itself as the product manufacturer or inventory owner.</p></details><details><summary>Can you work with buyers outside China?</summary><p>Yes. The service is intended to support international buyers who need China-side supplier research and coordination.</p></details><details><summary>What information should I provide?</summary><p>Share the product name, specifications, target quantity, destination country, target price if available and any reference photos or documents.</p></details><details><summary>Do you guarantee supplier quality or delivery?</summary><p>No supplier or delivery outcome should be treated as guaranteed. Verification, inspections, contracts and logistics arrangements should be scoped and confirmed for each transaction.</p></details></div></section>
 <section class="section contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow" style="color:#d7e7dd">Start a conversation</div><h2>Tell us what you need to source.</h2><p class="lead">Send your product requirements and destination market. We can review the request and discuss whether the scope is suitable.</p><div class="actions"><a class="btn" href="https://wa.me/8613472978048?text=Hello%20SAL%20AWF%2C%20I%20have%20a%20sourcing%20requirement.">WhatsApp us</a><a class="btn alt" href="mailto:salawfinternational@gmail.com">Send an email</a></div></div><div class="contact-list"><strong>SAL AWF INTERNATIONAL TRADE</strong><a href="mailto:salawfinternational@gmail.com">salawfinternational@gmail.com</a><a href="https://wa.me/8613472978048">WhatsApp: +86 134 7297 8048</a><p style="color:#e1ebe5;font-size:14px">China sourcing · Procurement · International trade</p></div></div><div class="wrap foot">© <span id="year">2027</span> SAL AWF International Trade Co., Ltd. All rights reserved.</div></section>
 </main>
+
+<div class="rfq-overlay" id="rfqOverlay" role="dialog" aria-modal="true" aria-labelledby="rfqTitle">
+ <div class="rfq-dialog">
+  <button class="rfq-close" id="rfqClose" type="button" aria-label="Close quotation form">×</button>
+  <div class="eyebrow">Quick project enquiry</div>
+  <h2 id="rfqTitle">Request a quotation</h2>
+  <p class="lead">Tell us what you need. Review your details before sending the enquiry through WhatsApp.</p>
+  <div id="rfqFormMount"></div>
+ </div>
+</div>
+<a class="floating-contact" href="https://wa.me/8613472978048?text=Hello%20SAL%20AWF%2C%20I%20have%20a%20sourcing%20requirement." aria-label="Contact SAL AWF on WhatsApp">
+ <span class="floating-contact-label">Talk to SAL AWF</span>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.4A8.4 8.4 0 1 1 20 11.5Z"/><path d="M9 9.2c.5 2 2 3.5 4 4l1-1 2 1c-.3 1.2-1.2 1.8-2.4 1.6-3.1-.6-5.7-3.2-6.2-6.2-.2-1.2.4-2.1 1.6-2.4l1 2-1 1Z"/></svg>
+</a>
+
 <script>document.getElementById('year').textContent=new Date().getFullYear();
 const nicheSearch=document.getElementById('nicheSearch');const nicheFilter=document.getElementById('nicheFilter');const nicheCards=[...document.querySelectorAll('.niche-card')];const nicheEmpty=document.getElementById('nicheEmpty');function filterNiches(){const q=nicheSearch.value.trim().toLowerCase();const selected=nicheFilter.value;let shown=0;nicheCards.forEach(card=>{const visible=card.textContent.toLowerCase().includes(q)&&(selected==='all'||card.dataset.niche===selected);card.hidden=!visible;if(visible)shown++;});nicheEmpty.style.display=shown?'none':'block';}nicheSearch.addEventListener('input',filterNiches);nicheFilter.addEventListener('change',filterNiches);
-document.getElementById('leadForm').addEventListener('submit',function(event){event.preventDefault();const data=new FormData(this);const fields=[['Name',data.get('name')],['Company',data.get('company')||'Not provided'],['WhatsApp',data.get('contact')],['Email',data.get('email')||'Not provided'],['Requirement',data.get('service')],['Product / specification',data.get('product')],['Desired quantity',data.get('quantity')+' '+data.get('unit')],['Target unit price',data.get('price')||'Not specified'],['Destination',data.get('destination')],['Additional details',data.get('details')||'Not specified']];const message='SAL AWF — REQUEST FOR QUOTATION\\n\\n'+fields.map(([k,v])=>k+': '+v).join('\\n');window.open('https://wa.me/8613472978048?text='+encodeURIComponent(message),'_blank','noopener');});
+
+const rfqOverlay=document.getElementById('rfqOverlay');
+const originalLeadForm=document.getElementById('leadForm');
+const popupForm=originalLeadForm.cloneNode(true);
+popupForm.id='popupLeadForm';
+document.getElementById('rfqFormMount').appendChild(popupForm);
+function sendRfq(form){const data=new FormData(form);const fields=[['Name',data.get('name')],['Company',data.get('company')||'Not provided'],['WhatsApp',data.get('contact')],['Email',data.get('email')||'Not provided'],['Requirement',data.get('service')],['Product / specification',data.get('product')],['Desired quantity',data.get('quantity')+' '+data.get('unit')],['Target unit price',data.get('price')||'Not specified'],['Destination',data.get('destination')],['Additional details',data.get('details')||'Not specified']];const message='SAL AWF — REQUEST FOR QUOTATION\\n\\n'+fields.map(([k,v])=>k+': '+v).join('\\n');window.open('https://wa.me/8613472978048?text='+encodeURIComponent(message),'_blank','noopener');}
+originalLeadForm.addEventListener('submit',function(event){event.preventDefault();sendRfq(this);});
+popupForm.addEventListener('submit',function(event){event.preventDefault();sendRfq(this);});
+function closeRfq(){rfqOverlay.classList.remove('is-open');}
+document.getElementById('rfqClose').addEventListener('click',closeRfq);
+rfqOverlay.addEventListener('click',function(event){if(event.target===rfqOverlay)closeRfq();});
+document.addEventListener('keydown',function(event){if(event.key==='Escape')closeRfq();});
+if(!sessionStorage.getItem('salawf_rfq_seen')){setTimeout(function(){rfqOverlay.classList.add('is-open');sessionStorage.setItem('salawf_rfq_seen','1');},7000);}
+
 </script>
 </body></html>
