@@ -10,6 +10,9 @@
 #salawf-language-panel{display:none;margin-bottom:8px;padding:12px;background:#fff;border:1px solid #d9e3dc;border-radius:10px;box-shadow:0 3px 16px rgba(0,0,0,.14)}
 #salawf-language-panel.open{display:block}
 #salawf-language-panel label{display:block;margin-bottom:7px;color:#1B4332;font-weight:700}
+#salawf-language-select{display:block;min-width:220px;width:100%;padding:10px 12px;border:1px solid #cbd5ce;border-radius:7px;background:#fff;color:#1C1C1C;font:14px Arial,sans-serif}
+#google_translate_element{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+#salawf-language-panel label{display:block;margin-bottom:7px;color:#1B4332;font-weight:700}
 .goog-te-gadget{font:13px Arial,sans-serif!important;color:#1C1C1C!important}
 .goog-te-gadget .goog-te-combo{max-width:170px;margin:0!important;padding:7px;border:1px solid #d9e3dc;border-radius:6px;background:#fff;color:#1C1C1C}
 .goog-logo-link,.goog-te-gadget span{display:none!important}
@@ -18,12 +21,36 @@ body{top:0!important}
 @media(max-width:520px){#salawf-language{left:10px;bottom:12px}#salawf-language-toggle{padding:10px 13px}}
 </style>
 <div id="salawf-language">
-  <div id="salawf-language-panel"><label>Choose website language</label><div id="google_translate_element"></div></div>
+  <div id="salawf-language-panel"><label for="salawf-language-select">Select language</label><select id="salawf-language-select" aria-label="Select website language"><option value="">English</option><option value="ar">Arabic</option><option value="bn">Bengali</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="nl">Dutch</option><option value="fr">French</option><option value="de">German</option><option value="hi">Hindi</option><option value="id">Indonesian</option><option value="it">Italian</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="fa">Persian</option><option value="pl">Polish</option><option value="pt">Portuguese</option><option value="ru">Russian</option><option value="es">Spanish</option><option value="th">Thai</option><option value="tr">Turkish</option><option value="ur">Urdu</option><option value="vi">Vietnamese</option></select><div id="google_translate_element" aria-hidden="true"></div></div>
   <button id="salawf-language-toggle" type="button" aria-expanded="false" aria-controls="salawf-language-panel">🌐 Translate</button>
 </div>
 <script>
-(function(){var b=document.getElementById('salawf-language-toggle'),p=document.getElementById('salawf-language-panel');if(b&&p)b.addEventListener('click',function(){var open=p.classList.toggle('open');b.setAttribute('aria-expanded',String(open));});})();
-function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,zh-CN,ar,es,fr,ur',autoDisplay:false},'google_translate_element');}
+(function(){
+  var button=document.getElementById('salawf-language-toggle');
+  var panel=document.getElementById('salawf-language-panel');
+  var chooser=document.getElementById('salawf-language-select');
+  if(button&&panel) button.addEventListener('click',function(){
+    var opened=panel.classList.toggle('open');
+    button.setAttribute('aria-expanded',String(opened));
+  });
+  if(chooser) chooser.addEventListener('change',function(){
+    var apply=function(){
+      var googleSelect=document.querySelector('.goog-te-combo');
+      if(!googleSelect) return false;
+      googleSelect.value=chooser.value;
+      googleSelect.dispatchEvent(new Event('change'));
+      return true;
+    };
+    if(!apply()) setTimeout(apply,500);
+  });
+})();
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({
+    pageLanguage:'en',
+    includedLanguages:'ar,bn,zh-CN,zh-TW,nl,fr,de,hi,id,it,ja,ko,fa,pl,pt,ru,es,th,tr,ur,vi',
+    autoDisplay:false
+  },'google_translate_element');
+}
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 
