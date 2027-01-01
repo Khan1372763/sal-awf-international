@@ -8,8 +8,48 @@
 <label class="field full">Manufacturing capabilities<textarea name="capabilities" maxlength="2000"></textarea></label><label class="field">Current export markets<input name="export_markets" maxlength="1000"></label><label class="field">Certifications (if applicable)<input name="certifications" maxlength="1000"></label>
 <label class="field">MOQ / typical order size<input name="moq" maxlength="300"></label><label class="field hp">Leave empty<input name="website_trap" tabindex="-1" autocomplete="off"></label>
 <div class="field full"><button class="btn" type="submit">Submit manufacturer enquiry →</button><p class="intro" style="font-size:12px">Your company details are stored in SAL AWF's private business-enquiry system and are not publicly listed.</p><div class="result" role="status"></div></div>
-</div></form><p><a href="index.html">← Return to SAL AWF homepage</a></p></div></section><script>
-const API="https://sal-awf-private-api.salawf-international.workers.dev";document.getElementById("manufacturerForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector("button"),r=f.querySelector(".result");b.disabled=true;b.textContent="Submitting…";const body=Object.fromEntries(new FormData(f).entries());try{const res=await fetch(API+"/api/leads/manufacturer",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||"Submission failed");f.reset();r.style.display="block";r.textContent="Thank you. Your manufacturer partnership enquiry has been received privately.";b.textContent="Submitted";}catch(err){r.style.display="block";r.textContent="Could not submit: "+err.message+". Please contact salawfinternational@gmail.com.";b.disabled=false;b.textContent="Try again";}});
+</div></form><p><a href="index.html">← Return to SAL AWF homepage</a></p></div></section><style id="manufacturer-success-modal">
+#manufacturerSuccess{display:none;position:fixed;inset:0;z-index:10020;background:rgba(15,25,19,.68);padding:18px;align-items:center;justify-content:center}
+#manufacturerSuccess.open{display:flex}
+#manufacturerSuccess .success-card{width:min(440px,100%);background:#fff;border-radius:12px;padding:30px 25px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.25)}
+#manufacturerSuccess .success-mark{width:58px;height:58px;border-radius:50%;background:#e7f1ea;color:#1B4332;display:grid;place-items:center;font-size:30px;font-weight:700;margin:0 auto 16px}
+#manufacturerSuccess h2{color:#1B4332;font-size:25px;margin:0 0 10px}
+#manufacturerSuccess p{color:#4d5b52;font-size:14px;line-height:1.65;margin:0 0 18px}
+#manufacturerSuccess .success-note{font-size:12px;color:#69756d}
+#manufacturerSuccessClose{width:100%;border:0;border-radius:5px;background:#1B4332;color:#fff;padding:13px 18px;font-weight:700;cursor:pointer}
+body.manufacturer-modal-open{overflow:hidden}
+</style>
+<div id="manufacturerSuccess" role="dialog" aria-modal="true" aria-labelledby="manufacturerSuccessTitle" aria-describedby="manufacturerSuccessText" aria-hidden="true">
+ <div class="success-card">
+  <div class="success-mark" aria-hidden="true">✓</div>
+  <h2 id="manufacturerSuccessTitle">Enquiry received</h2>
+  <p id="manufacturerSuccessText">Your manufacturer partnership application has been submitted successfully. SAL AWF will review the information and contact you if further details are needed.</p>
+  <p class="success-note">Submission received does not mean your factory or products are verified, approved, or publicly listed.</p>
+  <button id="manufacturerSuccessClose" type="button">Done</button>
+ </div>
+</div>
+<script>
+const API="https://sal-awf-private-api.salawf-international.workers.dev";
+const manufacturerSuccess=document.getElementById("manufacturerSuccess");
+const manufacturerSuccessClose=document.getElementById("manufacturerSuccessClose");
+function closeManufacturerSuccess(){manufacturerSuccess.classList.remove("open");manufacturerSuccess.setAttribute("aria-hidden","true");document.body.classList.remove("manufacturer-modal-open");}
+manufacturerSuccessClose.addEventListener("click",closeManufacturerSuccess);
+manufacturerSuccess.addEventListener("click",e=>{if(e.target===manufacturerSuccess)closeManufacturerSuccess();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&manufacturerSuccess.classList.contains("open"))closeManufacturerSuccess();});
+document.getElementById("manufacturerForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=e.currentTarget,b=f.querySelector("button"),r=f.querySelector(".result");
+ b.disabled=true;b.textContent="Submitting…";r.style.display="none";
+ const body=Object.fromEntries(new FormData(f).entries());
+ try{
+  const res=await fetch(API+"/api/leads/manufacturer",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||"Submission failed");
+  f.reset();b.disabled=false;b.textContent="Submit manufacturer enquiry →";
+  manufacturerSuccess.classList.add("open");manufacturerSuccess.setAttribute("aria-hidden","false");document.body.classList.add("manufacturer-modal-open");manufacturerSuccessClose.focus();
+ }catch(err){
+  r.style.display="block";r.textContent="Could not submit: "+err.message+". Please try again or contact salawfinternational@gmail.com.";
+  b.disabled=false;b.textContent="Try again";
+ }
+});
 </script>
 <!-- Compact language control: opens only when the visitor taps it; does not cover the header or RFQ button. -->
 <style>
